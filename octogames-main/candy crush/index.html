@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colour Crush</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="title">Colour Crush</h1>
+        <div class="stats">
+          <div class="score">Score: <span id="score">0</span></div>
+          <div class="level">Level: <span id="level">1</span></div>
+          <div class="moves">Moves: <span id="moves">20</span></div>
+          <div class="target">Target: <span id="target">120</span></div>
+          <button id="music" class="btn" aria-pressed="false" title="Toggle background music">Music: Off</button>
+          <button id="reset" class="btn">Reset</button>
+        </div>
+      </header>
+
+      <section class="board__wrap">
+        <div id="board" class="grid" aria-label="Colour grid" role="grid"></div>
+      </section>
+
+      <footer class="app__footer">
+        <p>Drag and drop adjacent candies to make matches of three or more.</p>
+      </footer>
+    </main>
+
+    <div id="overlay" class="overlay" hidden>
+      <div class="overlay__card">
+        <h2 id="overlay-title">Level Complete!</h2>
+        <p id="overlay-sub">Get ready for the next level.</p>
+        <button id="overlay-action" class="btn">Continue</button>
+      </div>
+    </div>
+
+    <script src="../octo.js"></script>
+    <script defer src="./script.js"></script>
+  </body>
+  </html>
+

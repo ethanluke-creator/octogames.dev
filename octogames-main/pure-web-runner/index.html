@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Octo Runner — Pure Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <canvas id="game" width="480" height="800"></canvas>
+
+      <!-- Overlay UI -->
+      <div id="overlay" class="overlay hidden">
+        <div class="card" id="menuCard">
+          <h1>Orange Octo Runner</h1>
+          <p class="muted">Enter your name</p>
+          <input id="playerName" type="text" maxlength="16" placeholder="Your name" />
+          <div class="row">
+            <button id="startBtn" class="btn primary">Start</button>
+            <button id="leaderboardBtn" class="btn">Leaderboard</button>
+          </div>
+          <p id="bestLabel" class="muted small"></p>
+        </div>
+
+        <div class="card hidden" id="gameOverCard">
+          <h2>Game Over</h2>
+          <p id="summary" class="muted"></p>
+          <div class="row">
+            <button id="retryBtn" class="btn primary">Retry</button>
+            <button id="goMenuBtn" class="btn">Menu</button>
+          </div>
+          <button id="goLeaderboardBtn" class="btn link">Leaderboard</button>
+        </div>
+
+        <div class="card hidden" id="leaderboardCard">
+          <h2>Leaderboard</h2>
+          <div id="scores" class="scores"></div>
+          <div class="row">
+            <button id="lbBackBtn" class="btn">Back</button>
+            <button id="lbClearBtn" class="btn subtle">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../octo.js"></script>
+    <script defer src="./main.js"></script>
+  </body>
+  </html>
+

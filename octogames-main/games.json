@@ -1,0 +1,9 @@
+[
+  { "id": "2048", "title": "2048", "path": "./2048/index.html", "emoji": "🧩", "desc": "Join numbers to reach 2048" },
+  { "id": "candy-crush", "title": "Colour Crush", "path": "./candy crush/index.html", "emoji": "🍬", "desc": "Match 3+ colours" },
+  { "id": "deal-or-no-deal", "title": "Deal or No Deal", "path": "./deal-or-no-deal/index.html", "emoji": "💼", "desc": "Take the deal?" },
+  { "id": "piano", "title": "Web Piano", "path": "./piano/index.html", "emoji": "🎹", "desc": "Playable synth piano" },
+  { "id": "pure-web-runner", "title": "Octo Runner", "path": "./pure-web-runner/index.html", "emoji": "🏃", "desc": "3‑lane endless runner" },
+  { "id": "tic-tac-toe", "title": "Tic Tac Toe", "path": "./TIC-TAC-TOE/index.html", "emoji": "❌⭕", "desc": "Unbeatable AI" }
+]
+

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="title">Tic Tac Toe</h1>
+
+      <section class="toolbar" aria-label="Game controls">
+        <div class="control-group" role="radiogroup" aria-label="Game mode">
+          <span class="label">Mode:</span>
+          <label class="segmented">
+            <input type="radio" name="mode" value="ai" checked />
+            <span>Vs AI</span>
+          </label>
+          <label class="segmented">
+            <input type="radio" name="mode" value="friend" />
+            <span>Vs Friend</span>
+          </label>
+        </div>
+
+        <div class="control-group" id="playAsContainer" aria-live="polite">
+          <span class="label">Play as:</span>
+          <label class="segmented">
+            <input type="radio" name="humanMark" value="X" checked />
+            <span>X</span>
+          </label>
+          <label class="segmented">
+            <input type="radio" name="humanMark" value="O" />
+            <span>O</span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <label class="label" for="firstPlayer">First move:</label>
+          <select id="firstPlayer" class="select">
+            <option value="X" selected>X</option>
+            <option value="O">O</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button id="newGameBtn" class="btn primary" type="button">New Game</button>
+        </div>
+      </section>
+
+      <section class="board-section">
+        <div id="board" class="board" aria-label="Tic Tac Toe board" role="grid">
+          <!-- 9 cells -->
+          <button class="cell" data-index="0" role="gridcell" aria-label="Cell 1" aria-live="polite"></button>
+          <button class="cell" data-index="1" role="gridcell" aria-label="Cell 2" aria-live="polite"></button>
+          <button class="cell" data-index="2" role="gridcell" aria-label="Cell 3" aria-live="polite"></button>
+          <button class="cell" data-index="3" role="gridcell" aria-label="Cell 4" aria-live="polite"></button>
+          <button class="cell" data-index="4" role="gridcell" aria-label="Cell 5" aria-live="polite"></button>
+          <button class="cell" data-index="5" role="gridcell" aria-label="Cell 6" aria-live="polite"></button>
+          <button class="cell" data-index="6" role="gridcell" aria-label="Cell 7" aria-live="polite"></button>
+          <button class="cell" data-index="7" role="gridcell" aria-label="Cell 8" aria-live="polite"></button>
+          <button class="cell" data-index="8" role="gridcell" aria-label="Cell 9" aria-live="polite"></button>
+        </div>
+      </section>
+
+      <section class="statusbar" aria-live="polite">
+        <div id="statusText" class="status">Ready</div>
+      </section>
+    </main>
+
+    <script src="../octo.js"></script>
+    <script src="./script.js"></script>
+  </body>
+  </html>
+

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piano — Classic, Electronic, Acoustic</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Web Piano</h1>
+        <div class="audio-gate" id="audio-gate" role="dialog" aria-live="polite">
+          <button id="enable-audio" class="primary">Click to Enable Audio</button>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="controls">
+        <div class="control-group">
+          <label for="preset">Preset</label>
+          <select id="preset" aria-label="Sound preset">
+            <option value="classic" selected>Classic</option>
+            <option value="electronic">Electronic</option>
+            <option value="acoustic">Acoustic</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="volume">Volume</label>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7" />
+        </div>
+
+        <div class="control-group">
+          <label for="sustain">Sustain</label>
+          <input id="sustain" type="checkbox" />
+        </div>
+
+        <div class="control-group octave">
+          <label>Octave</label>
+          <div class="octave-controls">
+            <button id="octave-down" aria-label="Octave down">−</button>
+            <output id="octave-display" aria-live="polite">4</output>
+            <button id="octave-up" aria-label="Octave up">+</button>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <div id="keyboard" class="keyboard" aria-label="piano keyboard"></div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="legend">
+          <p>
+            Keyboard: Z S X D C V G B H N J M for the selected octave (use ←/→ to change). Space for sustain.
+          </p>
+        </div>
+        <div class="credits">
+          <span>Built with Web Audio API</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../octo.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+

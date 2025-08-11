@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octo Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./home.css" />
+  </head>
+  <body data-octo-home="1">
+    <header class="site-header">
+      <div class="brand">
+        <img src="./logo.svg" alt="Octo Games Logo" class="logo">
+        <div class="titles">
+          <h1>Octo Games</h1>
+          <p class="muted">Lightweight web games. No installs.</p>
+        </div>
+      </div>
+      <div class="user">
+        <div class="user-info">
+          <span id="currentUser" class="user-name"></span>
+        </div>
+        <button id="scoreboardBtn" class="btn">Overall Scoreboard</button>
+        <button id="loginBtn" class="btn">Login</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section>
+        <h2 class="section-title">Games</h2>
+        <div id="gamesGrid" class="cards"></div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2 class="section-title">Leaderboard</h2>
+          <select id="lbGameSelect" class="select"></select>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+      </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3>Login</h3>
+        <p class="muted">Pick a display name for leaderboards.</p>
+        <input id="nameInput" type="text" maxlength="20" placeholder="Your name" />
+        <div class="row">
+          <button id="saveNameBtn" class="btn primary">Save</button>
+          <button id="cancelLoginBtn" class="btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overall Scoreboard Modal -->
+    <div id="scoreboardModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card scoreboard-modal">
+        <h3>Overall Scoreboard</h3>
+        <p class="muted">Enter your Twitter/X ID to generate your shareable scoreboard card.</p>
+        <input id="twitterInput" type="text" maxlength="15" placeholder="@username (optional)" />
+        <div id="scoreboardCard" class="scoreboard-card hidden">
+          <div class="card-header">
+            <h4>🐙 Octo Games Scoreboard</h4>
+            <span id="cardTwitterId" class="twitter-handle"></span>
+          </div>
+          <div id="cardScores" class="card-scores"></div>
+          <div class="card-footer">
+            <span>Play at octogames.dev</span>
+          </div>
+        </div>
+        <div class="row">
+          <button id="generateCardBtn" class="btn primary">Generate Card</button>
+          <button id="downloadCardBtn" class="btn hidden">Download Card</button>
+          <button id="closeScoreboardBtn" class="btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./octo.js"></script>
+    <script src="./home.js" defer></script>
+  </body>
+  </html>
+

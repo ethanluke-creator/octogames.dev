@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deal or No Deal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="title">Deal or No Deal</h1>
+      <div class="status-bar">
+        <div class="status-item">
+          <span class="label">Your Case</span>
+          <span id="playerCaseDisplay" class="value">—</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Round</span>
+          <span id="roundDisplay" class="value">1</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Cases to Open</span>
+          <span id="toOpenDisplay" class="value">6</span>
+        </div>
+        <button id="newGameBtn" class="btn ghost">New Game</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="money-board" aria-label="Low amounts">
+        <ul id="leftAmounts" class="amount-list"></ul>
+      </aside>
+
+      <section class="board" aria-label="Briefcases">
+        <div id="casesGrid" class="cases-grid" role="grid" aria-label="Cases grid"></div>
+        <p id="hint" class="hint">Pick your case</p>
+      </section>
+
+      <aside class="money-board" aria-label="High amounts">
+        <ul id="rightAmounts" class="amount-list"></ul>
+      </aside>
+    </main>
+
+    <div id="offerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+      <div class="modal-card">
+        <h2 id="offerTitle">The Banker is calling…</h2>
+        <div class="offer-value" id="offerValue">$0</div>
+        <p class="modal-sub">Deal or No Deal?</p>
+        <div class="modal-actions">
+          <button id="dealBtn" class="btn deal">Deal</button>
+          <button id="noDealBtn" class="btn nodeal">No Deal</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="endModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="modal-card">
+        <h2 id="endTitle">Game Over</h2>
+        <div class="end-summary">
+          <div>
+            <div class="label">Your Deal</div>
+            <div id="finalDeal" class="value big">—</div>
+          </div>
+          <div>
+            <div class="label">Your Case Had</div>
+            <div id="finalCase" class="value big">—</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="revealBtn" class="btn ghost">Reveal My Case</button>
+          <button id="restartBtn" class="btn primary">New Game</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../octo.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+

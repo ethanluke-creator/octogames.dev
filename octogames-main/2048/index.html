@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>2048</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar">
+        <div class="title-area">
+          <h1 class="game-title">2048</h1>
+          <div class="subtitle">Join the numbers and get to the <strong>2048 tile!</strong></div>
+        </div>
+        <div class="scoreboard">
+          <div class="score-box" aria-live="polite">
+            <div class="label">Score</div>
+            <div id="score" class="value">0</div>
+          </div>
+          <div class="score-box" aria-live="polite">
+            <div class="label">Best</div>
+            <div id="best" class="value">0</div>
+          </div>
+          <button id="new-game" class="btn primary" aria-label="Start a new game">New Game</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="board-wrapper">
+          <div class="board-bg" role="presentation">
+            <!-- Background grid cells -->
+            <div class="grid-container" aria-hidden="true">
+              <!-- 16 cells -->
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+              <div class="grid-cell"></div>
+            </div>
+          </div>
+          <div id="tiles" class="tiles" aria-live="polite" aria-label="Game board"></div>
+
+          <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+            <div id="overlay-message" class="overlay-message">Game Over!</div>
+            <div class="overlay-actions">
+              <button id="try-again" class="btn">Try Again</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="help">
+          <p><strong>How to play:</strong> Use your arrow keys (or swipe) to move the tiles. When two tiles with the same number touch, they merge into one!</p>
+          <p class="hint">Tip: Try to keep your highest tile in a corner.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>Built with ❤️ — Works offline, mobile friendly</span>
+      </footer>
+    </div>
+
+    <script src="../octo.js"></script>
+    <script src="game.js"></script>
+  </body>
+  </html>
+
